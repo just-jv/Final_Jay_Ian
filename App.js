@@ -2,6 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+import AboutScreen from './components/AboutScreen';
 import LoginScreen from './components/LoginScreen';
 import RegistrationScreen from './components/RegistrationScreen';
 import UserListScreen from './components/UserListScreen';
@@ -17,6 +18,7 @@ export default function App() {
         <Stack.Screen name="Register" component={RegistrationScreen} options={{ headerShown: false }} />
         <Stack.Screen name="UserList" component={UserListScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Chat" component={ChatScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="About" component={AboutScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

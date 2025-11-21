@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "LoginRegisterApp",
-    "slug": "LoginRegisterApp",
+    "name": "Ayunan_J",
+    "slug": "Ayunan_J",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -17,16 +17,22 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/profile.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.jvayunan.Ayunan_J"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-sqlite"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b27df64e-7dd9-43aa-8e0f-913c4f946a8c"
+      }
+    }
   }
 }

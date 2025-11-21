@@ -56,6 +56,7 @@ export default function UserListScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
+      
       <View style={styles.profileContainer}>
         {currentPhoto ? (
           <Image source={{ uri: currentPhoto }} style={styles.currentAvatar} />
@@ -64,9 +65,20 @@ export default function UserListScreen({ route, navigation }) {
             <Text style={styles.defaultInitials}>{username[0].toUpperCase()}</Text>
           </View>
         )}
-        <TouchableOpacity style={styles.photoButton} onPress={changePhoto}>
-          <Text style={styles.photoText}>Change Profile Photo</Text>
-        </TouchableOpacity>
+
+        {/* Button row (About + Change Photo) */}
+        <View style={styles.buttonRow}>
+          <TouchableOpacity
+            style={styles.aboutButton}
+            onPress={() => navigation.navigate('About', { username })}
+          >
+            <Text style={styles.aboutText}>About Info</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.photoButton} onPress={changePhoto}>
+            <Text style={styles.photoText}>Change Profile Photo</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.headerContainer}>
@@ -101,8 +113,11 @@ export default function UserListScreen({ route, navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, backgroundColor: '#f4f4f8' },
+
   profileContainer: { alignItems: 'center', marginBottom: 15 },
+
   currentAvatar: { width: 100, height: 100, borderRadius: 50, marginBottom: 10 },
+
   defaultAvatar: {
     width: 100,
     height: 100,
@@ -112,15 +127,39 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
   },
+
   defaultInitials: { color: '#fff', fontSize: 40, fontWeight: 'bold' },
+
+  /* New Row for Buttons */
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+
+  aboutButton: {
+    backgroundColor: '#4CAF50',
+    padding: 8,
+    borderRadius: 10,
+  },
+
+  aboutText: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+
   photoButton: { backgroundColor: '#6C63FF', padding: 8, borderRadius: 10 },
   photoText: { color: '#fff', fontWeight: 'bold' },
+
   headerContainer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
   header: { fontSize: 22, fontWeight: 'bold', color: '#6C63FF' },
+
   logoutButton: { backgroundColor: '#FF4D4D', padding: 8, borderRadius: 10 },
   logoutText: { color: '#fff', fontWeight: 'bold' },
+
   userRow: { flexDirection: 'row', alignItems: 'center', padding: 12, backgroundColor: '#6C63FF', borderRadius: 15, marginBottom: 10 },
+
   avatar: { width: 50, height: 50, borderRadius: 25, marginRight: 12 },
+
   defaultAvatarSmall: {
     width: 50,
     height: 50,
@@ -130,6 +169,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 12,
   },
+
   defaultInitialsSmall: { color: '#fff', fontSize: 20, fontWeight: 'bold' },
+
   userText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
 });
